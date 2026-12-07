@@ -843,10 +843,11 @@
                   role="tabpanel"
                   aria-labelledby="tab-cli-check"
                 >
-                  <pre id="cli-code-block" class="cli-code"><span class="tok-comment"># Lint a character PNG against a Style Pack (sanitized JSON output)</span>
-<span class="tok-cmd">chromalint check</span> ./assets/hero.png <span class="tok-flag">--mode</span> character <span class="tok-flag">--pack</span> anime-cel-pastel <span class="tok-flag">--format</span> json
+                  <pre id="cli-code-block" class="cli-code"><span class="tok-comment"># Lint a character PNG against a Style Pack (sanitized JSON)</span>
+<span class="tok-cmd">chromalint check</span> ./assets/hero.png <span class="tok-flag">--mode</span> character \
+  <span class="tok-flag">--pack</span> anime-cel-pastel <span class="tok-flag">--format</span> json
 
-<span class="tok-comment"># Game Art dual-layer silhouette &amp; CVD CI gate (exit 1 on warning)</span>
+<span class="tok-comment"># Game Art dual-layer silhouette &amp; CVD CI gate (exit 1 on warn)</span>
 <span class="tok-cmd">chromalint check</span> ./sprites/knight.png <span class="tok-flag">--bg</span> ./scenes/dungeon.png \
   <span class="tok-flag">--pack</span> tactical-shooter-readability <span class="tok-flag">--fail-on</span> warning</pre>
 

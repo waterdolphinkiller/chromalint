@@ -7,16 +7,18 @@ type CliTabId = 'check' | 'validate' | 'lut';
 const CLI_SNIPPETS: Record<CliTabId, { codeHtml: string; rawText: string; noteKey: string; tabId: string }> = {
   check: {
     tabId: 'tab-cli-check',
-    rawText: `# Lint a character PNG against a Style Pack (sanitized JSON output)
-chromalint check ./assets/hero.png --mode character --pack anime-cel-pastel --format json
+    rawText: `# Lint a character PNG against a Style Pack (sanitized JSON)
+chromalint check ./assets/hero.png --mode character \\
+  --pack anime-cel-pastel --format json
 
-# Game Art dual-layer silhouette & CVD CI gate (exit 1 on warning)
+# Game Art dual-layer silhouette & CVD CI gate (exit 1 on warn)
 chromalint check ./sprites/knight.png --bg ./scenes/dungeon.png \\
   --pack tactical-shooter-readability --fail-on warning`,
-    codeHtml: `<span class="tok-comment"># Lint a character PNG against a Style Pack (sanitized JSON output)</span>
-<span class="tok-cmd">chromalint check</span> ./assets/hero.png <span class="tok-flag">--mode</span> character <span class="tok-flag">--pack</span> anime-cel-pastel <span class="tok-flag">--format</span> json
+    codeHtml: `<span class="tok-comment"># Lint a character PNG against a Style Pack (sanitized JSON)</span>
+<span class="tok-cmd">chromalint check</span> ./assets/hero.png <span class="tok-flag">--mode</span> character \\
+  <span class="tok-flag">--pack</span> anime-cel-pastel <span class="tok-flag">--format</span> json
 
-<span class="tok-comment"># Game Art dual-layer silhouette &amp; CVD CI gate (exit 1 on warning)</span>
+<span class="tok-comment"># Game Art dual-layer silhouette &amp; CVD CI gate (exit 1 on warn)</span>
 <span class="tok-cmd">chromalint check</span> ./sprites/knight.png <span class="tok-flag">--bg</span> ./scenes/dungeon.png \\
   <span class="tok-flag">--pack</span> tactical-shooter-readability <span class="tok-flag">--fail-on</span> warning`,
     noteKey: 'cli.note.check',
@@ -37,14 +39,24 @@ chromalint validate-pack ./studio-packs/nocturne-rpg.pack.json`,
   },
   lut: {
     tabId: 'tab-cli-lut',
-    rawText: `# Export 33³ Adobe .cube, Godot 4 Strip, and Unity URP Flipped-Green Strip
-chromalint export-lut --mood dusk-warm-gold --format cube  --out ./out/dusk.cube
-chromalint export-lut --mood rainy-neon     --format godot --out ./out/rainy-godot.png
-chromalint export-lut --mood eerie-blood-moon --format unity --out ./out/bloodmoon-unity.png`,
-    codeHtml: `<span class="tok-comment"># Export 33³ Adobe .cube, Godot 4 Strip, and Unity URP Flipped-Green Strip</span>
-<span class="tok-cmd">chromalint export-lut</span> <span class="tok-flag">--mood</span> dusk-warm-gold   <span class="tok-flag">--format</span> cube  <span class="tok-flag">--out</span> ./out/dusk.cube
-<span class="tok-cmd">chromalint export-lut</span> <span class="tok-flag">--mood</span> rainy-neon       <span class="tok-flag">--format</span> godot <span class="tok-flag">--out</span> ./out/rainy-godot.png
-<span class="tok-cmd">chromalint export-lut</span> <span class="tok-flag">--mood</span> eerie-blood-moon <span class="tok-flag">--format</span> unity <span class="tok-flag">--out</span> ./out/bloodmoon-unity.png`,
+    rawText: `# Export 33³ .cube, Godot 4 Strip & Unity URP Flipped-Green Strip
+chromalint export-lut --mood dusk-warm-gold \\
+  --format cube --out ./out/dusk.cube
+
+chromalint export-lut --mood rainy-neon \\
+  --format godot --out ./out/rainy-godot.png
+
+chromalint export-lut --mood eerie-blood-moon \\
+  --format unity --out ./out/bloodmoon-unity.png`,
+    codeHtml: `<span class="tok-comment"># Export 33³ .cube, Godot 4 Strip &amp; Unity URP Flipped-Green Strip</span>
+<span class="tok-cmd">chromalint export-lut</span> <span class="tok-flag">--mood</span> dusk-warm-gold \\
+  <span class="tok-flag">--format</span> cube <span class="tok-flag">--out</span> ./out/dusk.cube
+
+<span class="tok-cmd">chromalint export-lut</span> <span class="tok-flag">--mood</span> rainy-neon \\
+  <span class="tok-flag">--format</span> godot <span class="tok-flag">--out</span> ./out/rainy-godot.png
+
+<span class="tok-cmd">chromalint export-lut</span> <span class="tok-flag">--mood</span> eerie-blood-moon \\
+  <span class="tok-flag">--format</span> unity <span class="tok-flag">--out</span> ./out/bloodmoon-unity.png`,
     noteKey: 'cli.note.lut',
   },
 };

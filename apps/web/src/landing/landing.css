@@ -1598,8 +1598,30 @@ html:lang(ja) .hero-title {
   font-size: 12.5px;
   line-height: 1.72;
   color: #E7E5DF;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
   overflow-x: auto;
   min-height: 196px;
+  scrollbar-width: thin;
+  scrollbar-color: #4A4A48 transparent;
+}
+
+.cli-code::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.cli-code::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cli-code::-webkit-scrollbar-thumb {
+  background: #4A4A48;
+  border-radius: 999px;
+}
+
+.cli-code::-webkit-scrollbar-thumb:hover {
+  background: #666662;
 }
 
 .cli-code .tok-comment {
