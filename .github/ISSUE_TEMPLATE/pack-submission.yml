@@ -1,0 +1,132 @@
+name: Community Pack Submission (No Git Required)
+description: Submit a Style Rule Pack, 10s Diagnostic Case Pack, or Faction/Biome Pack for ChromaLint — no Git or CLI required!
+title: "[Pack Submission] "
+labels:
+  - community-pack
+  - triage
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Welcome, Artist or Indie Developer!
+        You do **not** need Git, Node.js, or a Pull Request to share a palette pack with the ChromaLint community.
+        Export your `.pack.json` from the built-in **Visual Pack Studio** inside ChromaLint (or follow [docs/PACK_AUTHORING.md](../../docs/PACK_AUTHORING.md)) and paste it below. Maintainers will validate it and open the PR with your full **CC-BY-4.0** author credit and portfolio links!
+
+  - type: dropdown
+    id: pack-kind
+    attributes:
+      label: Pack Type
+      description: Which kind of ChromaLint pack are you submitting?
+      options:
+        - Style Rule Pack (style-packs/*.pack.json — lighting, gamut & diagnostic thresholds)
+        - Diagnostic Case Pack (case-packs/*.pack.json — 10-second color triage exercise)
+        - Faction / Biome Pack (faction-packs/*.pack.json — multi-team palette & 1D swap LUT)
+    validations:
+      required: true
+
+  - type: input
+    id: pack-id
+    attributes:
+      label: Pack ID (kebab-case)
+      description: Lowercase letters, digits, and single hyphens only (e.g. `watercolor-storybook`, `faction-ember-vs-tide`).
+      placeholder: watercolor-storybook
+    validations:
+      required: true
+
+  - type: input
+    id: pack-name
+    attributes:
+      label: Pack Display Name
+      description: Human-readable title shown in the Pack Library (English; you may also include Chinese/Japanese names in the JSON).
+      placeholder: Watercolor Storybook Daylight
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target-mode
+    attributes:
+      label: Target Workflow Mode
+      description: Which ChromaLint lab is this pack designed for?
+      options:
+        - character (Character Color Lab)
+        - game (Game Art Color Lab)
+        - both (Character & Game Art)
+    validations:
+      required: true
+
+  - type: input
+    id: author-name
+    attributes:
+      label: Author Display Name (CC-BY-4.0 Attribution)
+      description: Your name or studio name as it should appear in the pack credits.
+      placeholder: Hana Sato / PixelForge Studio
+    validations:
+      required: true
+
+  - type: input
+    id: author-handle
+    attributes:
+      label: Author Handle
+      description: Your GitHub, X/Twitter, ArtStation, or Bluesky handle (e.g. `@hanasato`).
+      placeholder: "@hanasato"
+    validations:
+      required: true
+
+  - type: input
+    id: author-url
+    attributes:
+      label: Portfolio, Social, or Game Page URL (Optional)
+      description: A link to your portfolio, ArtStation, itch.io, Steam page, or GitHub profile for attribution.
+      placeholder: https://artstation.com/hanasato
+    validations:
+      required: false
+
+  - type: textarea
+    id: design-notes
+    attributes:
+      label: Art Direction & Usage Notes
+      description: Briefly describe the aesthetic, lighting mood, target genre, or color pitfall this pack addresses.
+      placeholder: |
+        Designed for cozy 2D narrative RPGs with warm parchment highlights and desaturated indigo shadows...
+    validations:
+      required: true
+
+  - type: textarea
+    id: pack-json
+    attributes:
+      label: Pack JSON (.pack.json)
+      description: Paste the JSON exported from ChromaLint Visual Pack Studio (or authored by hand). Do NOT include raw artwork pixels or base64 image data.
+      render: json
+      placeholder: |
+        {
+          "kind": "style",
+          "id": "watercolor-storybook",
+          "name": "Watercolor Storybook Daylight",
+          "license": "CC-BY-4.0",
+          "version": "1.0.0",
+          ...
+        }
+    validations:
+      required: true
+
+  - type: textarea
+    id: preview-links
+    attributes:
+      label: Optional Triage Card or Sample Swatch Preview
+      description: You may drag and drop a ChromaLint Triage Card (9:16 or 16:9) or palette preview image here so reviewers can see the pack in action.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: license-checklist
+    attributes:
+      label: CC-BY-4.0 Attribution & Safety Confirmation
+      description: Please confirm all items before submitting.
+      options:
+        - label: I confirm this pack is my original work (or properly attributed) and I license it under **CC-BY-4.0** for inclusion in `registry/`.
+          required: true
+        - label: I confirm the JSON contains **no raw artwork pixels, private NDA assets, API keys, or local file paths**.
+          required: true
+        - label: I have included my preferred `author` name/handle/URL so ChromaLint can credit me cleanly.
+          required: true

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-07T04:15:00.000Z",
+  "license": "CC-BY-4.0",
+  "packs": [
+    {
+      "id": "ghibli-daylight",
+      "kind": "style",
+      "name": "Ghibli Daylight Painterly",
+      "path": "style-packs/ghibli-daylight.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "both",
+      "tags": ["painterly", "daylight", "anime", "gouache", "warm-cool"]
+    },
+    {
+      "id": "cyberpunk-neon",
+      "kind": "style",
+      "name": "Cyberpunk Neon Nocturne",
+      "path": "style-packs/cyberpunk-neon.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "both",
+      "tags": ["cyberpunk", "neon", "nocturne", "high-contrast", "scifi"]
+    },
+    {
+      "id": "pico8-pixel",
+      "kind": "style",
+      "name": "PICO-8 Crisp Pixel Art",
+      "path": "style-packs/pico8-pixel.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "game",
+      "tags": ["pixel-art", "pico8", "retro", "sprite", "16-color"]
+    },
+    {
+      "id": "anime-cel-pastel",
+      "kind": "style",
+      "name": "Anime Cel Pastel Character",
+      "path": "style-packs/anime-cel-pastel.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "character",
+      "tags": ["anime", "cel-shading", "pastel", "character-sheet", "vtuber"]
+    },
+    {
+      "id": "dark-fantasy-grim",
+      "kind": "style",
+      "name": "Dark Fantasy Grimdark",
+      "path": "style-packs/dark-fantasy-grim.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "both",
+      "tags": ["dark-fantasy", "grimdark", "low-key", "souls-like", "rpg"]
+    },
+    {
+      "id": "cozy-indie-isometric",
+      "kind": "style",
+      "name": "Cozy Indie Isometric",
+      "path": "style-packs/cozy-indie-isometric.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "game",
+      "tags": ["cozy", "isometric", "indie", "diorama", "warm"]
+    },
+    {
+      "id": "tactical-shooter-readability",
+      "kind": "style",
+      "name": "Tactical Shooter Competitive Readability",
+      "path": "style-packs/tactical-shooter-readability.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "game",
+      "tags": ["tactical", "competitive", "esports", "cvd-safe", "readability"]
+    },
+    {
+      "id": "case-merged-hair-collar",
+      "kind": "case",
+      "name": "Merged Hair & Collar Silhouette",
+      "path": "case-packs/case-merged-hair-collar.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "character",
+      "tags": ["10s-triage", "character", "contour-merge", "value-grouping"]
+    },
+    {
+      "id": "case-neon-accessory-hijack",
+      "kind": "case",
+      "name": "Neon Accessory Focus Hijack",
+      "path": "case-packs/case-neon-accessory-hijack.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "character",
+      "tags": ["10s-triage", "character", "saliency", "60-30-10"]
+    },
+    {
+      "id": "case-muddy-greyscale-shadow",
+      "kind": "case",
+      "name": "Muddy Greyscale Multiply Shadows",
+      "path": "case-packs/case-muddy-greyscale-shadow.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "character",
+      "tags": ["10s-triage", "character", "shadows", "hue-shift", "muddiness"]
+    },
+    {
+      "id": "case-sprite-background-melt",
+      "kind": "case",
+      "name": "Dungeon Sprite Background Melt",
+      "path": "case-packs/case-sprite-background-melt.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "mode": "game",
+      "tags": ["10s-triage", "game", "silhouette", "cvd", "figure-ground"]
+    },
+    {
+      "id": "faction-crimson-vs-cobalt",
+      "kind": "faction",
+      "name": "Crimson Vanguard vs Cobalt Bastion",
+      "path": "faction-packs/faction-crimson-vs-cobalt.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "tags": ["pvp", "tactical", "swap-lut", "red-vs-blue", "cvd-safe"]
+    },
+    {
+      "id": "faction-forest-vs-void",
+      "kind": "faction",
+      "name": "Verdant Sylvan vs Astral Void",
+      "path": "faction-packs/faction-forest-vs-void.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "tags": ["fantasy", "rpg", "biome", "swap-lut", "woodland-void"]
+    },
+    {
+      "id": "faction-sun-empire-vs-frost",
+      "kind": "faction",
+      "name": "Sun Empire vs Frost Covenant",
+      "path": "faction-packs/faction-sun-empire-vs-frost.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "tags": ["strategy", "warm-cool", "swap-lut", "desert-frost", "cvd-safe"]
+    },
+    {
+      "id": "faction-cvd-safe-quad",
+      "kind": "faction",
+      "name": "CVD-Safe 4-Player Party Quad",
+      "path": "faction-packs/faction-cvd-safe-quad.pack.json",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "authorHandle": "@chromalint",
+      "tags": ["accessibility", "cvd-safe", "4-player", "okabe-ito", "swap-lut"]
+    }
+  ]
+}

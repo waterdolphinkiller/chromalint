@@ -1,0 +1,30 @@
+# ChromaLint — Open Local-First Color Triage Studio
+# Search engines and AI research crawlers are welcome.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://chromalint.dev/sitemap.xml
+# Machine-readable LLM index: https://chromalint.dev/llms.txt
+# Full technical spec: https://chromalint.dev/llms-full.txt

@@ -1,0 +1,57 @@
+{
+  "kind": "case",
+  "id": "case-merged-hair-collar",
+  "name": "Merged Hair & Collar Silhouette",
+  "description": "Character portrait where crimson hair and cobalt-slate collar share nearly identical OKLab luminance (L ≈ 0.44), causing their contour boundary to collapse in grayscale and at thumbnail scale.",
+  "i18n": {
+    "en": {
+      "name": "Merged Hair & Collar Silhouette",
+      "description": "Separate an equal-luminance hair/collar boundary that disappears in value view."
+    },
+    "zh-CN": {
+      "name": "发丝与领口等明度粘连",
+      "description": "修复明度几乎相同导致灰度视图下轮廓完全粘连的头发与领口区域。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "character",
+  "difficulty": "beginner",
+  "stylePackId": "anime-cel-pastel",
+  "proceduralCaseId": "proc-merged-hair-collar",
+  "intentionalFlaws": [
+    {
+      "id": "hair-collar-equal-l-seam",
+      "pin": { "x": 0.48, "y": 0.46, "radius": 0.08, "label": "Hair / Collar Seam" },
+      "flawType": "contour-merge",
+      "title": "Equal-Luminance Hair & Collar Boundary",
+      "rationale": "Strong chromatic hue jump (red hair vs blue collar) masks a near-zero luminance delta (|ΔL| < 0.03), so the silhouette dissolves in value checks and low-end displays.",
+      "targetSlider": "region.collar.lightnessOffset",
+      "targetPassScore": 85
+    },
+    {
+      "id": "midtone-value-compression",
+      "pin": { "x": 0.50, "y": 0.56, "radius": 0.12, "label": "Torso Midtones" },
+      "flawType": "value-flatness",
+      "title": "Compressed Midtone Value Bands",
+      "rationale": "Hair, collar, and upper jacket cluster in the same 0.42–0.48 lightness band, pulling Multi-Otsu eta below 0.74.",
+      "targetSlider": "region.hair.lightnessOffset",
+      "targetPassScore": 82
+    }
+  ],
+  "passCriteria": {
+    "minOverallScore": 82,
+    "maxErrorCount": 0,
+    "requiredChecks": ["contour-merge", "value-grouping"],
+    "targetMetrics": {
+      "value.contourMergeRatio": { "max": 0.045 },
+      "value.eta": { "min": 0.74 }
+    }
+  },
+  "tags": ["10s-triage", "character", "contour-merge", "value-grouping"]
+}

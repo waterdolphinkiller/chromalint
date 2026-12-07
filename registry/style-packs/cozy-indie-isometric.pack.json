@@ -1,0 +1,66 @@
+{
+  "kind": "style",
+  "id": "cozy-indie-isometric",
+  "name": "Cozy Indie Isometric",
+  "description": "Warm inviting tabletop diorama palette balancing gentle terracotta, sage, and cream tiles with clear interactive prop and character figure-ground separation.",
+  "i18n": {
+    "en": {
+      "name": "Cozy Indie Isometric",
+      "description": "Warm diorama ruleset balancing soft environment tiles against crisp, readable characters and interactable props."
+    },
+    "zh-CN": {
+      "name": "治愈独立等距箱庭",
+      "description": "温暖治愈等距箱庭规范：柔和陶土、鼠尾草绿环境地砖，搭配清晰可交互道具与角色剪影分离。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "game",
+  "tags": ["cozy", "isometric", "indie", "diorama", "warm"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.76,
+    "contourMergeMaxRatio": 0.045,
+    "highChromaRange": [0.04, 0.20],
+    "balance603010MaxDeviation": 0.14,
+    "shadowMinHueShiftDegPerL": 24,
+    "shadowMaxMuddinessRatio": 0.11,
+    "gamutAreaRange": [0.15, 0.38],
+    "preferredHarmony": "analogous",
+    "acceptedHarmonies": ["analogous", "split-complementary"],
+    "gameSilhouetteMinDeltaL": 0.17,
+    "gameSilhouetteMaxMeltRatio": 0.12,
+    "gameCvdMinDeltaE": 0.12,
+    "gameLightingCoherenceMin": 0.78
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#544D6E",
+        "oklch": { "L": 0.44, "C": 0.06, "h": 292 },
+        "weight": 0.28
+      },
+      "midtone": {
+        "hex": "#C88A6B",
+        "oklch": { "L": 0.67, "C": 0.08, "h": 46 },
+        "weight": 0.46
+      },
+      "highlight": {
+        "hex": "#FBF0D9",
+        "oklch": { "L": 0.95, "C": 0.04, "h": 84 },
+        "weight": 0.26
+      },
+      "strength": 0.30
+    },
+    "gamutMask": {
+      "shape": "wedge",
+      "centerHueDeg": 55,
+      "radius": 0.16,
+      "description": "Warm terracotta/ochre/sage harmony accented by soft plum-blue ambient occlusion."
+    }
+  }
+}

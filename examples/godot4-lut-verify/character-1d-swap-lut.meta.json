@@ -1,0 +1,56 @@
+{
+  "width": 6,
+  "height": 4,
+  "paletteSize": 6,
+  "variantCount": 3,
+  "rows": [
+    {
+      "rowIndex": 0,
+      "name": "Base",
+      "hexColors": [
+        "#2F3A56",
+        "#556B8D",
+        "#D9A760",
+        "#E8D2B5",
+        "#4CAF7D",
+        "#C94A4A"
+      ]
+    },
+    {
+      "rowIndex": 1,
+      "name": "Crimson Vanguard",
+      "hexColors": [
+        "#3D1F28",
+        "#8C3240",
+        "#E8B866",
+        "#F0DCC6",
+        "#D9534F",
+        "#F2C94C"
+      ]
+    },
+    {
+      "rowIndex": 2,
+      "name": "Cobalt Frost",
+      "hexColors": [
+        "#1D2D44",
+        "#3E6B99",
+        "#A8D8EA",
+        "#E3EFF5",
+        "#4FD1C5",
+        "#6C8EBF"
+      ]
+    },
+    {
+      "rowIndex": 3,
+      "name": "Void Moss",
+      "hexColors": [
+        "#232B27",
+        "#4B6358",
+        "#A5C482",
+        "#DCE3D5",
+        "#9B72CF",
+        "#E07A5F"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "case",
+  "id": "case-muddy-greyscale-shadow",
+  "name": "Muddy Greyscale Multiply Shadows",
+  "description": "Sunlit tunic and skin shaded purely by multiplying neutral black/grey, creating lifeless dead-black shadows and muddy olive-yellow shadow bands.",
+  "i18n": {
+    "en": {
+      "name": "Muddy Greyscale Multiply Shadows",
+      "description": "Replace dead black/olive multiply shading with lively cool-shifted OKLCH shadows."
+    },
+    "zh-CN": {
+      "name": "脏灰正片叠底阴影",
+      "description": "修复纯黑/灰正片叠底造成的死黑与浑浊黄绿脏暗部，建立通透的色相偏移阴影。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "character",
+  "difficulty": "intermediate",
+  "stylePackId": "ghibli-daylight",
+  "proceduralCaseId": "proc-muddy-greyscale-shadow",
+  "intentionalFlaws": [
+    {
+      "id": "olive-mud-tunic-folds",
+      "pin": { "x": 0.52, "y": 0.58, "radius": 0.10, "label": "Tunic Shadow Folds" },
+      "flawType": "shadow-muddy",
+      "title": "Muddy Olive-Brown Yellow Shadow Band",
+      "rationale": "Darkening warm yellow-gold directly toward black lands inside the muddy OKLab corridor (L 0.18–0.45, h 65°–125°), making fabric look soiled instead of shaded.",
+      "targetSlider": "threeWayTint.shadow",
+      "targetPassScore": 84
+    },
+    {
+      "id": "zero-hue-shift-shading",
+      "pin": { "x": 0.44, "y": 0.35, "radius": 0.08, "label": "Jaw & Neck Cast Shadow" },
+      "flawType": "shadow-dead-black",
+      "title": "Monotonous Zero-Hue-Shift Shadow Ramp",
+      "rationale": "Shadow hue-shift velocity falls below 18 deg/L with >45% chroma collapse, producing flat plastic shading.",
+      "targetSlider": "region.outfit-primary.hueShiftDeg",
+      "targetPassScore": 82
+    }
+  ],
+  "passCriteria": {
+    "minOverallScore": 80,
+    "maxErrorCount": 0,
+    "requiredChecks": ["shadow-hue-shift", "shadow-muddiness"],
+    "targetMetrics": {
+      "shadows.avgHueShiftDegPerL": { "min": 24 },
+      "shadows.muddyRatio": { "max": 0.12 }
+    }
+  },
+  "tags": ["10s-triage", "character", "shadows", "hue-shift", "muddiness"]
+}

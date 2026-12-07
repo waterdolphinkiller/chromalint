@@ -1,0 +1,127 @@
+# ChromaLint — Complete Technical Specification & GEO Reference
+
+> **Tagline**: Fix values first. Lint your palette before you render.
+> **Category**: Local-first 2D Character & Game Art Color Triage Studio, Perceptual Diagnostics Engine, and Headless CI CLI.
+> **License**: Code: Apache-2.0 · Community Registry Packs (15 bundled): CC-BY-4.0.
+> **Privacy Model**: 100% local execution in browser (WebGL2 + Web Worker) and Node.js CLI. Zero pixel uploads, zero accounts, zero telemetry. Optional BYO AI Coach enforces `privacyMode: "sanitized-json-only"` and `containsRawPixels: false` at Zod schema level.
+
+---
+
+## 1. Perceptual Color Science Foundation (OKLab / OKLCH)
+
+Traditional sRGB HSL and HSV are perceptually non-uniform: `#0000FF` (blue) and `#FFFF00` (yellow) share `L = 50%` in HSL despite having drastically different human perceived luminance (`OKLab L = 0.452` vs `0.968`). Editing hue or chroma in sRGB HSL causes sudden value collapse and contour merging.
+
+ChromaLint executes every diagnostic, mask selection, gamut clip, and atmospheric LUT transform in **Björn Ottosson's OKLab / OKLCH** perceptual space (`@chromalint/color-core`, pure TypeScript, zero DOM dependencies):
+
+1. **Exact sRGB ↔ Linear RGB ↔ LMS ↔ OKLab**:
+   - Piecewise sRGB transfer function (`c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4`).
+   - Exact 3×3 `M1` linear-sRGB-to-LMS cone response matrix followed by cube-root nonlinearity (`cbrt(l), cbrt(m), cbrt(s)`) and `M2` LMS′-to-OKLab `(L, a, b)` projection.
+   - Polar OKLCH coordinates: `C = sqrt(a^2 + b^2)`, `h = atan2(b, a)` wrapped to `[0°, 360°)`.
+2. **Lightness-Preserving Gamut Clipping (`gamutClipPreserveL`)**:
+   - Whenever an artistic adjustment or 3-Way Mood Key pushes `(L, a, b)` outside the sRGB gamut cube, ChromaLint bisects chroma along constant perceived lightness `L` and constant hue angle `h` instead of per-channel RGB clamping. This prevents hue skew and value drift in highlights and shadows.
+3. **Perceptual Distance & CVD Simulation**:
+   - Euclidean perceptual difference `Delta E OK = sqrt((L1 - L2)^2 + (a1 - a2)^2 + (b1 - b2)^2)`.
+   - Linear-RGB Vienot/Brettel-calibrated color vision deficiency matrices for **Protanopia**, **Deuteranopia**, and **Tritanopia**, plus low-gamut TN 65% sRGB and outdoor sunlight glare proofing.
+
+---
+
+## 2. Dual Decoupled Specialist Labs
+
+ChromaLint separates character illustration triage from interactive game-stage readability into two specialist workbenches backed by one shared engine:
+
+### 2.1 Character Color Lab (`/studio.html?lab=character`)
+- **Multi-Otsu Value Grouping (3-Band & 5-Band)**: Partitions the OKLab `L` channel into optimal dark/mid/light value masses to check thumbnail readability before detailing.
+- **Scharr Equal-Luminance Contour Merge Detection**: Computes spatial chromatic gradient (`∇a, ∇b`) versus luminance gradient (`∇L`). High chroma boundaries where `|∇L|` collapses are flagged as equal-luminance contour merge seams (e.g., hair melting into collar at thumbnail scale).
+- **Chroma Saliency & Focal Competition Index (FCI)**: Multi-scale OKLab chroma saliency heatmap detecting high-chroma accessories hijacking visual attention from the character's face/focal anchor.
+- **60-30-10 Balance Bar**: Deterministic K-means++ clustering in OKLab computing dominant/secondary/accent area ratios.
+- **Shadow Hue-Shift & Muddiness Diagnostics**: Measures shadow chromaticity drop and hue-shift direction across dark tiles to flag greyscale-multiply muddiness.
+- **Interactive OKLab Gamut Mask Lens**: Live `(a, b)` chromaticity scatter + convex hull vs sRGB boundary with harmony archetype fitting and interactive polygonal gamut mask clamping (a non-destructive, deterministic alternative to manual Clip Studio Paint gamut masks).
+- **Local Segmentation (Zero Cloud / Zero Fake AI Masks)**: L1 OKLab Soft-Selection Eyedropper, L2 OKLab Magic Wand flood-fill, `<2ms` dirty-rect Mask Brush/Eraser, and native **`.PSD` layer flatting extraction** (up to 16 visible non-empty layers via `ag-psd`).
+- **A–H Variant Matrix & Blind A/B Tournament**: Up to 8 non-destructive grading forks compared side-by-side or via randomized blind A/B elimination with self-contained offline HTML voting sheet export.
+
+### 2.2 Game Art Color Lab (`/studio.html?lab=game`)
+- **Live Dual-Layer Silhouette Stage (`< 8ms live silhouette probe`)**: Drop any transparent sprite/UI layer over any background plate and drag/scale live. Uses a fast 2-pass Chamfer `(3, 4)` distance transform to sample inner silhouette ring `R_in` (`1..4px` inside edge) against outer background ring `R_out` (`4..12px` outside edge).
+  - Outputs global `deltaLSilhouette = |mean(L_in) - mean(L_out)|`, `meltPerimeterRatio` (fraction of perimeter samples where local `|L_in - L_out| < 0.08`), `minCvdDeltaE` (worst-case across protanopia/deuteranopia/tritanopia), and 36 angular halo risk segments (`safe` green, `warn` amber, `danger` vermilion).
+- **Synced Mini-Monitors**: Simultaneous real-time CVD monitor and 15% Squint thumbnail monitor updated synchronously with sprite placement and grading.
+- **6 Deterministic 3-Way OKLab Mood Keys**: `morning-cool`, `noon-hard`, `dusk-warm-gold`, `rainy-neon`, `snow-diffuse`, `eerie-blood-moon`. Shared identically between real-time WebGL2 grading and 3D LUT export.
+
+---
+
+## 3. Production Roundtrip & Godot 4 vs Unity URP 3D LUT Convention
+
+ChromaLint exports directly into illustration and game engine pipelines via `@chromalint/palette-io`:
+- **Swatch & Token Formats**: Adobe Swatch Exchange (`.ase`), Adobe Color (`.aco`), GIMP/Aseprite/Krita Palette (`.gpl`), Godot Resource (`.tres`), CSS Custom Properties, W3C Design Tokens JSON.
+- **Pixel & 2D Sprite Recolor**: Indexed PNG Remap, nearest-neighbor **1D Palette Swap LUT PNGs**, plus ready-to-paste **Godot 4 (`.gdshader`)** and **Unity URP HLSL (`.shader`)** swap shaders.
+- **3D Atmospheric LUTs**:
+  - **Adobe `.cube` (33×33×33)**: Red changes fastest, then Green, then Blue (Adobe Cube LUT 1.0 specification).
+  - **Godot 4 Horizontal Strip PNG (`size² × size`, default `1024×32` for `size = 32`)**:
+    - `x = b * size + r`
+    - `y = g` (top row `y = 0` corresponds to `G = 0.0`; bottom row `y = size - 1` corresponds to `G = 1.0`, matching Godot 4's top-down texture UV convention).
+  - **Unity URP Flipped-Green-Axis Horizontal Strip PNG (`size² × size`, default `1024×32` for `size = 32`)**:
+    - `x = b * size + r`
+    - `y = (size - 1) - g` (top row `y = 0` corresponds to `G = 1.0`; bottom row `y = size - 1` corresponds to `G = 0.0`, matching Unity URP's bottom-up UV `v = 0..1` strip LUT sampling).
+  - Using a Godot-oriented strip in Unity URP (or vice versa) inverts the green channel and corrupts all color grades. ChromaLint emits dedicated engine-verified strips and unit-tests both orientations.
+
+---
+
+## 4. Headless CLI Reference (`@chromalint/cli`)
+
+Requires Node.js `>= 20`. Runs identically to the web engine with deterministic CI exit codes (`0` = pass, `1` = diagnostic/validation failure at or above `--fail-on`, `2` = CLI usage or I/O error).
+
+```bash
+# Built-in 10-second procedural triage demo
+chromalint check --demo case-merged-hair-collar
+
+# Lint character PNG against a Style Pack and emit sanitized JSON
+chromalint check ./assets/hero.png --mode character --pack anime-cel-pastel --format json
+
+# Dual-layer Game Art silhouette & CVD readability gate in CI
+chromalint check ./sprites/knight.png --bg ./scenes/dungeon.png --pack tactical-shooter-readability --fail-on warning
+
+# Batch-lint a directory with Markdown report output
+chromalint check ./sprites/ --mode game --format markdown --fail-on error
+
+# Validate community style/case/faction packs against Zod schemas
+chromalint validate-pack registry
+
+# Export deterministic 3D Mood Key LUTs (.cube, Godot 4 strip, Unity URP flipped-green strip)
+chromalint export-lut --mood dusk-warm-gold --format cube --out ./out/dusk.cube
+chromalint export-lut --mood rainy-neon --format godot --out ./out/rainy-godot-lut.png
+chromalint export-lut --mood eerie-blood-moon --format unity --out ./out/bloodmoon-unity-lut.png
+```
+
+---
+
+## 5. Comparison Matrix
+
+| Capability | ChromaLint | Cloud AI Art Critique Apps | UI Palette Generators | Single-Purpose Value Checkers |
+| :--- | :--- | :--- | :--- | :--- |
+| **Perceptual Space** | Deterministic OKLab / OKLCH (`gamutClipPreserveL`) | Opaque VLM heuristics | sRGB HSL / occasional LCH | Rec.709 / sRGB grayscale only |
+| **NDA & Pixel Privacy** | 100% Local-First · 0 bytes uploaded | Uploads full artwork to cloud | No artwork analysis | Local grayscale filter only |
+| **Contour Merge & Saliency** | Scharr equal-L merge + chroma saliency + FCI | Text guesswork, no pixel masks | None | Manual eyeball check only |
+| **Game Silhouette & CVD** | Live <8ms dual-layer drag + 3-mode CVD halo | Not supported | Contrast ratio text only | Not supported |
+| **Engine & DCC Roundtrip** | `.ase`/`.aco`/`.gpl`/`.tres`, 1D Swap Shaders, `.cube` + Godot/Unity 3D LUTs | None (text advice only) | CSS / HEX / JSON only | None |
+| **Headless CI / CLI** | Yes (`check`, `validate-pack`, `export-lut`) | API only, non-deterministic | None | None |
+| **Cost & License** | Free · Open Source (Apache-2.0 / CC-BY-4.0) | Paid subscription | Freemium SaaS | Single plugin / paid |
+
+---
+
+## 6. Frequently Asked Questions
+
+**Q: Is ChromaLint safe for unreleased NDA game studio and commercial illustration assets?**
+Yes. Every calculation—OKLab conversion, WebGL2 grading, PSD flatting extraction, silhouette analysis, and LUT export—executes 100% locally in your browser or Node.js CLI with zero network requests. Even the optional BYO AI Coach enforces `privacyMode: "sanitized-json-only"` and `containsRawPixels: false`, transmitting only numeric metrics and never raw pixels or file paths.
+
+**Q: Why does ChromaLint export separate 3D LUT strip PNGs for Godot 4 and Unity URP?**
+Godot 4 samples 2D horizontal strip LUTs top-down (`y = 0` is `G = 0`), whereas Unity URP samples UV `v = 0` at the bottom of the PNG (`y = size - 1` is `G = 0`, requiring a flipped Green axis `y = (size - 1) - g`). ChromaLint generates exact engine-specific PNGs plus 33-pt Adobe `.cube` files from the identical OKLab transform.
+
+**Q: Can ChromaLint replace manual Clip Studio Paint or Photoshop gamut masks?**
+Yes. The Character Color Lab includes a live OKLab `(a, b)` chromaticity gamut wheel that plots your artwork's true perceptual convex hull against the sRGB boundary and lets you constrain chroma non-destructively with polygonal gamut masks, while exporting `.ase`/`.aco`/`.gpl` swatches straight back to Photoshop, Clip Studio Paint, and Aseprite.
+
+**Q: Why use OKLab/OKLCH instead of sRGB HSL or HSB?**
+sRGB HSL treats saturated blue and saturated yellow as equal lightness (`L = 50%`), causing severe value collapse when shifting hues. OKLab models human perceptual lightness (`L`), chroma (`C`), and hue (`h`) uniformly so value grouping, shadow hue-shifts, and contour contrast match what the human eye actually sees.
+
+**Q: How does ChromaLint fit into a game studio CI/CD pipeline?**
+Run `@chromalint/cli` in GitHub Actions or pre-commit hooks with `chromalint check ./sprites/ --bg ./scenes/level.png --pack tactical-shooter-readability --fail-on warning`. Exit code `1` blocks merges when sprite silhouette melt or CVD Delta E regresses below your team's Style Pack thresholds.
+
+**Q: What licenses govern ChromaLint code and style packs?**
+All source code across packages, CLI, and web workbench is licensed under **Apache-2.0**. All 15 bundled Style Packs, Diagnostic Case Packs, and Faction/Biome Packs in `registry/` are licensed under **CC-BY-4.0**.

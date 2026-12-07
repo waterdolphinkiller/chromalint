@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://chromalint_lut_verify_main"]
+
+[ext_resource type="Texture2D" path="res://dusk-warm-gold-godot-3d-lut.png" id="1_3dlut"]
+[ext_resource type="Shader" path="res://palette_swap.gdshader" id="2_swapshader"]
+[ext_resource type="Texture2D" path="res://character-1d-swap-lut.png" id="3_swaplut"]
+
+[sub_resource type="Environment" id="Environment_dusk"]
+background_mode = 3
+adjustment_enabled = true
+adjustment_color_correction = ExtResource("1_3dlut")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_swap"]
+shader = ExtResource("2_swapshader")
+shader_parameter/palette_lut = ExtResource("3_swaplut")
+shader_parameter/skin_index = 1
+shader_parameter/match_tolerance = 0.015
+
+[node name="Main" type="Node2D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dusk")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="CharacterSprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_swap")
+position = Vector2(320, 180)
+scale = Vector2(4, 4)
+texture = ExtResource("3_swaplut")
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 616.0
+offset_bottom = 96.0
+text = "ChromaLint Godot 4 LUT Verification Scene
+- WorldEnvironment -> Adjustment -> Color Correction uses dusk-warm-gold-godot-3d-lut.png
+- CharacterSprite -> Material -> Shader Parameter 'skin_index' switches 1D Swap LUT rows (0..3)"

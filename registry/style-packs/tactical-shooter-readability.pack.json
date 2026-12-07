@@ -1,0 +1,70 @@
+{
+  "kind": "style",
+  "id": "tactical-shooter-readability",
+  "name": "Tactical Shooter Competitive Readability",
+  "description": "Esports-grade visibility standard enforcing muted low-frequency arena backgrounds, instant character silhouette pop, and strict deuteranopia/protanopia faction distinction.",
+  "i18n": {
+    "en": {
+      "name": "Tactical Shooter Competitive Readability",
+      "description": "Competitive game readability standard with restrained arena backgrounds, high silhouette delta-L, and strict CVD faction contrast."
+    },
+    "zh-CN": {
+      "name": "战术射击竞技可读性",
+      "description": "电竞级可读性规范：克制的低彩度战场环境、强人物剪影亮度差与严格的色觉障碍阵营区分度。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "game",
+  "tags": ["tactical", "competitive", "esports", "cvd-safe", "readability"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.80,
+    "contourMergeMaxRatio": 0.03,
+    "highChromaRange": [0.02, 0.14],
+    "balance603010MaxDeviation": 0.14,
+    "shadowMinHueShiftDegPerL": 16,
+    "shadowMaxMuddinessRatio": 0.12,
+    "gamutAreaRange": [0.10, 0.34],
+    "preferredHarmony": "complementary",
+    "acceptedHarmonies": ["complementary", "split-complementary"],
+    "gameSilhouetteMinDeltaL": 0.22,
+    "gameSilhouetteMaxMeltRatio": 0.08,
+    "gameCvdMinDeltaE": 0.16,
+    "gameLightingCoherenceMin": 0.74
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#2B3440",
+        "oklch": { "L": 0.32, "C": 0.025, "h": 250 },
+        "weight": 0.42
+      },
+      "midtone": {
+        "hex": "#8B939C",
+        "oklch": { "L": 0.66, "C": 0.015, "h": 248 },
+        "weight": 0.43
+      },
+      "highlight": {
+        "hex": "#F4D35E",
+        "oklch": { "L": 0.87, "C": 0.14, "h": 92 },
+        "weight": 0.15
+      },
+      "strength": 0.26
+    },
+    "gamutMask": {
+      "shape": "polygon",
+      "polygon": [
+        { "a": -0.09, "b": -0.11 },
+        { "a": 0.06, "b": -0.06 },
+        { "a": 0.13, "b": 0.11 },
+        { "a": -0.04, "b": 0.08 }
+      ],
+      "description": "Neutral architectural core reserving high-chroma amber/cyan channels exclusively for actors and callouts."
+    }
+  }
+}

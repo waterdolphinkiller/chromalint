@@ -1,0 +1,71 @@
+{
+  "kind": "style",
+  "id": "cyberpunk-neon",
+  "name": "Cyberpunk Neon Nocturne",
+  "description": "High-contrast nocturnal urban palette anchored by deep indigo-slate shadows with razor-sharp cyan and magenta emissive accents.",
+  "i18n": {
+    "en": {
+      "name": "Cyberpunk Neon Nocturne",
+      "description": "Deep nocturnal darks punctuated by controlled cyan/magenta emissive highlights and strict silhouette separation."
+    },
+    "zh-CN": {
+      "name": "赛博朋克霓虹夜色",
+      "description": "高对比暗夜都市基调：深靛蓝暗部托底，克制的青蓝与品红高饱和发光点缀。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "both",
+  "tags": ["cyberpunk", "neon", "nocturne", "high-contrast", "scifi"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.80,
+    "contourMergeMaxRatio": 0.04,
+    "highChromaRange": [0.06, 0.28],
+    "balance603010MaxDeviation": 0.18,
+    "shadowMinHueShiftDegPerL": 22,
+    "shadowMaxMuddinessRatio": 0.10,
+    "gamutAreaRange": [0.22, 0.62],
+    "preferredHarmony": "complementary",
+    "acceptedHarmonies": ["complementary", "split-complementary", "triadic"],
+    "gameSilhouetteMinDeltaL": 0.18,
+    "gameSilhouetteMaxMeltRatio": 0.12,
+    "gameCvdMinDeltaE": 0.13,
+    "gameLightingCoherenceMin": 0.65
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#181C3A",
+        "oklch": { "L": 0.24, "C": 0.07, "h": 272 },
+        "weight": 0.55
+      },
+      "midtone": {
+        "hex": "#334770",
+        "oklch": { "L": 0.40, "C": 0.08, "h": 258 },
+        "weight": 0.30
+      },
+      "highlight": {
+        "hex": "#36E5F5",
+        "oklch": { "L": 0.84, "C": 0.14, "h": 204 },
+        "weight": 0.15
+      },
+      "strength": 0.42
+    },
+    "gamutMask": {
+      "shape": "polygon",
+      "polygon": [
+        { "a": -0.15, "b": -0.06 },
+        { "a": -0.04, "b": -0.22 },
+        { "a": 0.22, "b": -0.12 },
+        { "a": 0.18, "b": 0.08 },
+        { "a": -0.04, "b": 0.04 }
+      ],
+      "description": "Cyan-indigo-magenta neon wedge avoiding muddy yellow-olive midtones."
+    }
+  }
+}

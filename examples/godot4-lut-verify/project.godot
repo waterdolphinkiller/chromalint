@@ -1,0 +1,14 @@
+; Engine configuration file.
+; Minimal Godot 4.x verification project for ChromaLint 3D Mood Key LUTs & 1D Palette Swap Shaders.
+
+config_version=5
+
+[application]
+
+config/name="ChromaLint LUT Verify (Godot 4)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.2", "Forward Plus")
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

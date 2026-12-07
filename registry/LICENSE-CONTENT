@@ -1,0 +1,31 @@
+ChromaLint Registry Content License — Creative Commons Attribution 4.0 International (CC-BY-4.0)
+================================================================================================
+
+All style rule packs, diagnostic case packs, faction/biome palette packs, and catalog
+metadata files located inside `registry/` are licensed under the Creative Commons
+Attribution 4.0 International License (CC-BY-4.0).
+
+Full Legal Text:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Human-Readable Summary (not a substitute for the legal text):
+-------------------------------------------------------------
+You are free to:
+  - Share — copy and redistribute the packs in any medium or format for any purpose,
+    even commercially.
+  - Adapt — remix, transform, and build upon the packs for any purpose, even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit to the pack author(s) listed in each
+    pack's `author` metadata field (and to ChromaLint Contributors), provide a link to
+    the CC-BY-4.0 license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses you or
+    your use.
+  - No additional restrictions — You may not apply legal terms or technological measures
+    that legally restrict others from doing anything the license permits.
+
+Notes:
+  - Source code outside `registry/` (including `@chromalint/pack-schema` and all other
+    packages/apps in this repository) is licensed under Apache-2.0 (see root `LICENSE`).
+  - Every pack JSON in `registry/` carries `"license": "CC-BY-4.0"` and an explicit
+    `author` object (`name`, `handle`, optional `url`) to make attribution machine-readable.

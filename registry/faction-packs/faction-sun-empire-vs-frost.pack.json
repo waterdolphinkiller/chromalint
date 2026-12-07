@@ -1,0 +1,74 @@
+{
+  "kind": "faction",
+  "id": "faction-sun-empire-vs-frost",
+  "name": "Sun Empire vs Frost Covenant",
+  "description": "Warm-vs-cool strategy game faction pack pitting terracotta/saffron desert legions against glacier-teal and frost-silver northern clans.",
+  "i18n": {
+    "en": {
+      "name": "Sun Empire vs Frost Covenant",
+      "description": "Warm golden-terracotta desert faction vs cool glacier-cyan frost covenant."
+    },
+    "zh-CN": {
+      "name": "烈日帝国 vs 霜寒盟约",
+      "description": "强冷暖对比策略阵营包：陶红鎏金烈日军团对抗冰川青银霜寒氏族。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "biomeMood": {
+    "name": "Dusk Basalt Frontier",
+    "ambientHex": "#524C56",
+    "ambientOklch": { "L": 0.42, "C": 0.018, "h": 310 },
+    "lightTemperatureK": 5400,
+    "contrastProfile": "medium",
+    "description": "Neutral basalt plateau sitting cleanly between warm ochre and cold glacier hues."
+  },
+  "factions": [
+    {
+      "id": "sun-empire",
+      "name": "Sun Empire",
+      "role": "protagonist",
+      "baseColors": [
+        { "name": "Saffron Banner", "role": "primary", "hex": "#E08E2B", "oklch": { "L": 0.71, "C": 0.15, "h": 68 } },
+        { "name": "Terracotta Scale", "role": "secondary", "hex": "#A8452C", "oklch": { "L": 0.50, "C": 0.14, "h": 34 } },
+        { "name": "Bronze Shadow", "role": "shadow", "hex": "#4A241E", "oklch": { "L": 0.30, "C": 0.06, "h": 28 } },
+        { "name": "Solar Cream", "role": "highlight", "hex": "#FDF1C7", "oklch": { "L": 0.96, "C": 0.06, "h": 95 } }
+      ],
+      "swapPaletteRow": 0,
+      "cvdSafeNotes": "High-luminance yellow-orange hue sits squarely on the preserved yellow axis for protanopia and deuteranopia.",
+      "minCvdDeltaE": 0.23
+    },
+    {
+      "id": "frost-covenant",
+      "name": "Frost Covenant",
+      "role": "antagonist",
+      "baseColors": [
+        { "name": "Glacier Teal", "role": "primary", "hex": "#2A8FA8", "oklch": { "L": 0.61, "C": 0.11, "h": 212 } },
+        { "name": "Fjord Slate", "role": "secondary", "hex": "#2F4E68", "oklch": { "L": 0.42, "C": 0.06, "h": 242 } },
+        { "name": "Permafrost Deep", "role": "shadow", "hex": "#162536", "oklch": { "L": 0.26, "C": 0.04, "h": 250 } },
+        { "name": "Rime White", "role": "highlight", "hex": "#E2F5FA", "oklch": { "L": 0.95, "C": 0.025, "h": 212 } }
+      ],
+      "swapPaletteRow": 1,
+      "cvdSafeNotes": "Preserved blue/teal axis maintains >0.22 OKLab deltaE against Sun Empire across protan, deutan, and tritan views.",
+      "minCvdDeltaE": 0.22
+    }
+  ],
+  "shadowHueShiftCurve": [
+    { "L": 0.20, "hueShiftDeg": -22, "chromaScale": 0.88 },
+    { "L": 0.55, "hueShiftDeg": -6, "chromaScale": 1.0 },
+    { "L": 0.90, "hueShiftDeg": 12, "chromaScale": 1.06 }
+  ],
+  "gamutPolygon": [
+    { "a": -0.11, "b": -0.10 },
+    { "a": -0.02, "b": -0.12 },
+    { "a": 0.14, "b": 0.08 },
+    { "a": 0.07, "b": 0.16 },
+    { "a": -0.07, "b": 0.04 }
+  ],
+  "tags": ["strategy", "warm-cool", "swap-lut", "desert-frost", "cvd-safe"]
+}

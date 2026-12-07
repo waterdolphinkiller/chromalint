@@ -1,0 +1,98 @@
+{
+  "kind": "faction",
+  "id": "faction-cvd-safe-quad",
+  "name": "CVD-Safe 4-Player Party Quad",
+  "description": "Four-player multiplayer palette modeled on Okabe-Ito perceptual separation with staggered OKLab lightness bands so all four players stay distinguishable under protanopia, deuteranopia, tritanopia, and grayscale.",
+  "i18n": {
+    "en": {
+      "name": "CVD-Safe 4-Player Party Quad",
+      "description": "Accessible 4-player swap LUT palette verified for protanopia, deuteranopia, tritanopia, and low-glare screens."
+    },
+    "zh-CN": {
+      "name": "色觉友好四人派对阵营",
+      "description": "基于感知分离与阶梯明度设计的四人联机换色包，兼容红绿蓝各类色觉障碍与黑白显示。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "biomeMood": {
+    "name": "Clean Studio Stage",
+    "ambientHex": "#454A52",
+    "ambientOklch": { "L": 0.41, "C": 0.014, "h": 256 },
+    "lightTemperatureK": 6500,
+    "contrastProfile": "high",
+    "description": "Mid-dark neutral stage floor providing clear contrast for all four staggered player lightness tiers."
+  },
+  "factions": [
+    {
+      "id": "player-1-cobalt",
+      "name": "P1 Deep Cobalt",
+      "role": "player-1",
+      "baseColors": [
+        { "name": "Cobalt Primary", "role": "primary", "hex": "#0072B2", "oklch": { "L": 0.54, "C": 0.14, "h": 244 } },
+        { "name": "Cobalt Shadow", "role": "shadow", "hex": "#003E66", "oklch": { "L": 0.35, "C": 0.09, "h": 248 } },
+        { "name": "Sky Trim", "role": "accent", "hex": "#8FD3F4", "oklch": { "L": 0.84, "C": 0.09, "h": 225 } }
+      ],
+      "swapPaletteRow": 0,
+      "cvdSafeNotes": "Mid-dark blue anchor (L 0.54); clearly distinct in hue from Orange/Yellow and in lightness from Plum.",
+      "minCvdDeltaE": 0.18
+    },
+    {
+      "id": "player-2-vermilion",
+      "name": "P2 Vermilion Orange",
+      "role": "player-2",
+      "baseColors": [
+        { "name": "Vermilion Primary", "role": "primary", "hex": "#E67E22", "oklch": { "L": 0.70, "C": 0.15, "h": 58 } },
+        { "name": "Burnt Sienna", "role": "shadow", "hex": "#8C3D0E", "oklch": { "L": 0.44, "C": 0.11, "h": 46 } },
+        { "name": "Apricot Highlight", "role": "accent", "hex": "#FFD29D", "oklch": { "L": 0.88, "C": 0.09, "h": 72 } }
+      ],
+      "swapPaletteRow": 1,
+      "cvdSafeNotes": "Bright warm orange (L 0.70) separated from P1 Cobalt by both blue-yellow opponent axis and +0.16 lightness.",
+      "minCvdDeltaE": 0.19
+    },
+    {
+      "id": "player-3-sunburst",
+      "name": "P3 Sunburst Yellow",
+      "role": "player-3",
+      "baseColors": [
+        { "name": "Sunburst Primary", "role": "primary", "hex": "#F2E24B", "oklch": { "L": 0.90, "C": 0.17, "h": 102 } },
+        { "name": "Ochre Shadow", "role": "shadow", "hex": "#9E8418", "oklch": { "L": 0.62, "C": 0.12, "h": 92 } },
+        { "name": "Ivory Trim", "role": "accent", "hex": "#FFFCE0", "oklch": { "L": 0.99, "C": 0.03, "h": 102 } }
+      ],
+      "swapPaletteRow": 2,
+      "cvdSafeNotes": "Highest lightness tier (L 0.90) guarantees instant recognition even in monochrome or severe tritanopia.",
+      "minCvdDeltaE": 0.21
+    },
+    {
+      "id": "player-4-plum",
+      "name": "P4 Deep Plum",
+      "role": "player-4",
+      "baseColors": [
+        { "name": "Plum Primary", "role": "primary", "hex": "#9B3D78", "oklch": { "L": 0.49, "C": 0.14, "h": 344 } },
+        { "name": "Mulberry Shadow", "role": "shadow", "hex": "#4E1A3E", "oklch": { "L": 0.29, "C": 0.09, "h": 340 } },
+        { "name": "Rose Quartz", "role": "accent", "hex": "#F3B7DC", "oklch": { "L": 0.82, "C": 0.09, "h": 342 } }
+      ],
+      "swapPaletteRow": 3,
+      "cvdSafeNotes": "Darkest magenta-plum tier (L 0.49, shadow L 0.29) maintains luminance and chromatic contrast against P1/P2/P3.",
+      "minCvdDeltaE": 0.17
+    }
+  ],
+  "shadowHueShiftCurve": [
+    { "L": 0.20, "hueShiftDeg": -18, "chromaScale": 0.85 },
+    { "L": 0.55, "hueShiftDeg": -6, "chromaScale": 1.0 },
+    { "L": 0.90, "hueShiftDeg": 8, "chromaScale": 1.04 }
+  ],
+  "gamutPolygon": [
+    { "a": -0.09, "b": -0.15 },
+    { "a": 0.16, "b": -0.06 },
+    { "a": 0.14, "b": 0.13 },
+    { "a": -0.04, "b": 0.18 },
+    { "a": -0.10, "b": 0.02 }
+  ],
+  "tags": ["accessibility", "cvd-safe", "4-player", "okabe-ito", "swap-lut"]
+}

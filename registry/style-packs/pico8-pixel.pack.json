@@ -1,0 +1,66 @@
+{
+  "kind": "style",
+  "id": "pico8-pixel",
+  "name": "PICO-8 Crisp Pixel Art",
+  "description": "Bold 16-color fantasy console aesthetic favoring crisp hue-shifted shading ramps, strong value steps, and zero anti-aliased mud.",
+  "i18n": {
+    "en": {
+      "name": "PICO-8 Crisp Pixel Art",
+      "description": "Fantasy console pixel art ruleset enforcing sharp value separation, lively ramp hue-shifting, and readable tiny sprites."
+    },
+    "zh-CN": {
+      "name": "PICO-8 复古像素",
+      "description": "16色复古主机像素风：强明度阶梯、鲜明色相偏移阴影与极高小尺寸精灵可读性。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "game",
+  "tags": ["pixel-art", "pico8", "retro", "sprite", "16-color"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.82,
+    "contourMergeMaxRatio": 0.035,
+    "highChromaRange": [0.10, 0.42],
+    "balance603010MaxDeviation": 0.20,
+    "shadowMinHueShiftDegPerL": 30,
+    "shadowMaxMuddinessRatio": 0.08,
+    "gamutAreaRange": [0.25, 0.68],
+    "preferredHarmony": "triadic",
+    "acceptedHarmonies": ["triadic", "complementary", "split-complementary"],
+    "gameSilhouetteMinDeltaL": 0.20,
+    "gameSilhouetteMaxMeltRatio": 0.10,
+    "gameCvdMinDeltaE": 0.14,
+    "gameLightingCoherenceMin": 0.60
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#1D2B53",
+        "oklch": { "L": 0.30, "C": 0.08, "h": 265 },
+        "weight": 0.35
+      },
+      "midtone": {
+        "hex": "#29ADFF",
+        "oklch": { "L": 0.72, "C": 0.16, "h": 240 },
+        "weight": 0.40
+      },
+      "highlight": {
+        "hex": "#FFF1E8",
+        "oklch": { "L": 0.96, "C": 0.02, "h": 55 },
+        "weight": 0.25
+      },
+      "strength": 0.38
+    },
+    "gamutMask": {
+      "shape": "circle",
+      "centerHueDeg": 245,
+      "radius": 0.24,
+      "description": "Broad playful console gamut anchored around deep navy shadows and cream highlights."
+    }
+  }
+}

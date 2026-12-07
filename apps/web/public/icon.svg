@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#18181B"/>
+  <rect x="8" y="8" width="112" height="112" rx="22" stroke="#383842" stroke-width="4"/>
+  <circle cx="64" cy="64" r="38" stroke="url(#oklch-ring)" stroke-width="12"/>
+  <path d="M64 26 A38 38 0 0 1 102 64" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="14" fill="#ECECF1"/>
+  <circle cx="64" cy="64" r="6" fill="#18181B"/>
+  <defs>
+    <linearGradient id="oklch-ring" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F43F5E"/>
+      <stop offset="0.33" stop-color="#F59E0B"/>
+      <stop offset="0.66" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+</svg>

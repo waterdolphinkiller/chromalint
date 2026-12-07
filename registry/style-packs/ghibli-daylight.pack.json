@@ -1,0 +1,71 @@
+{
+  "kind": "style",
+  "id": "ghibli-daylight",
+  "name": "Ghibli Daylight Painterly",
+  "description": "Sunlit gouache daylight style with luminous sky-cool shadows, warm golden highlights, clear three-band value grouping, and restrained natural chroma.",
+  "i18n": {
+    "en": {
+      "name": "Ghibli Daylight Painterly",
+      "description": "Sunlit gouache daylight style with luminous sky-cool shadows, warm golden highlights, and clear value grouping."
+    },
+    "zh-CN": {
+      "name": "吉卜力日光手绘",
+      "description": "阳光水粉日光风格：天青色冷暗部、暖金受光面、清晰三分明度与克制的自然彩度。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "both",
+  "tags": ["painterly", "daylight", "anime", "gouache", "warm-cool"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.78,
+    "contourMergeMaxRatio": 0.05,
+    "highChromaRange": [0.04, 0.18],
+    "balance603010MaxDeviation": 0.15,
+    "shadowMinHueShiftDegPerL": 24,
+    "shadowMaxMuddinessRatio": 0.12,
+    "gamutAreaRange": [0.16, 0.42],
+    "preferredHarmony": "analogous",
+    "acceptedHarmonies": ["analogous", "split-complementary"],
+    "gameSilhouetteMinDeltaL": 0.16,
+    "gameSilhouetteMaxMeltRatio": 0.14,
+    "gameCvdMinDeltaE": 0.11,
+    "gameLightingCoherenceMin": 0.72
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#3B5B82",
+        "oklch": { "L": 0.46, "C": 0.08, "h": 248 },
+        "weight": 0.32
+      },
+      "midtone": {
+        "hex": "#7FA46B",
+        "oklch": { "L": 0.67, "C": 0.09, "h": 135 },
+        "weight": 0.45
+      },
+      "highlight": {
+        "hex": "#F7E5B1",
+        "oklch": { "L": 0.92, "C": 0.08, "h": 92 },
+        "weight": 0.23
+      },
+      "strength": 0.35
+    },
+    "gamutMask": {
+      "shape": "polygon",
+      "polygon": [
+        { "a": -0.14, "b": 0.13 },
+        { "a": 0.06, "b": 0.16 },
+        { "a": 0.14, "b": 0.04 },
+        { "a": -0.02, "b": -0.15 },
+        { "a": -0.13, "b": -0.05 }
+      ],
+      "description": "Warm sunlit yellow-green to cool cerulean shadow envelope, excluding harsh neon magenta."
+    }
+  }
+}

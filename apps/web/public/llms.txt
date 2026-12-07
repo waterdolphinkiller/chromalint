@@ -1,0 +1,22 @@
+# ChromaLint
+
+> Local-first, NDA-safe 2D character and game art color triage studio and headless CLI powered by deterministic OKLab/OKLCH perceptual optics. Zero cloud uploads, zero accounts, Apache-2.0 open source.
+
+ChromaLint catches equal-luminance contour merges, muddy greyscale-multiply shadows, focal-hijacking neon accents, and sprite-vs-background silhouette melt before rendering—then exports production-ready palettes, 1D swap shaders, and 3D atmospheric LUTs straight into Photoshop, Clip Studio Paint, Aseprite, Godot 4, and Unity URP.
+
+## Core Surfaces
+
+- [ChromaLint Overview](https://chromalint.dev/): Editorial showcase with live interactive OKLab optical specimen (Character Triage Loupe, Draggable Game Art Silhouette Stage, and Engine LUT Strip Inspector).
+- [ChromaLint Studio Workbench](https://chromalint.dev/studio.html): Full local-first WebGL2 + Web Worker interactive workbench running completely offline in the browser.
+- [Character Color Lab](https://chromalint.dev/studio.html?lab=character): Multi-Otsu value grouping, Scharr equal-luminance contour merge detection, chroma saliency radar, 60-30-10 K-means++ balance, interactive OKLab gamut mask wheel, A–H variant matrix, and PSD layer flatting extraction.
+- [Game Art Color Lab](https://chromalint.dev/studio.html?lab=game): Dual-layer draggable sprite-vs-background silhouette probe (< 8ms live silhouette probe for ΔL, melt %, worst-case CVD ΔE), synced Protanopia/Deuteranopia/Tritanopia & 15% squint monitors, 6 deterministic 3-Way OKLab Mood Keys, and engine LUT export.
+- [Complete Technical Specification](https://chromalint.dev/llms-full.txt): Full factual specification, OKLab mathematical pipeline, Godot 4 vs Unity URP LUT green-axis flip reference, CLI flags, comparison matrix, and technical FAQ.
+
+## Packages & Licensing
+
+- `@chromalint/color-core`: Zero-DOM TypeScript OKLab/OKLCH perceptual color science, `gamutClipPreserveL`, CVD simulation, Multi-Otsu, Scharr contour merge, saliency, K-means++, and dual-layer silhouette math.
+- `@chromalint/rule-engine`: Decoupled Character & Game Art diagnostic engines, 6 deterministic 3-Way OKLab Mood Keys, and 4 procedural triage demo cases.
+- `@chromalint/palette-io`: Pure-TS `.ase`, `.aco`, `.gpl`, `.tres`, CSS/Design Tokens, Indexed PNG Remap, 1D Palette Swap LUTs + Godot 4 / Unity URP shaders, and 33-pt `.cube` / Godot / Unity URP 3D strip LUTs.
+- `@chromalint/pack-schema`: Strict Zod validation for Style, Case, and Faction packs plus sanitized `DiagnosticReport` (`containsRawPixels: false`).
+- `@chromalint/cli`: Headless Node.js `>= 20` CLI (`check`, `validate-pack`, `export-lut`) with deterministic CI exit codes (`0` pass, `1` lint failure, `2` usage/IO error).
+- Licensing: Code under **Apache-2.0**; 15 bundled registry packs under **CC-BY-4.0**.

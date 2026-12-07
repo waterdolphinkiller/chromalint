@@ -1,0 +1,58 @@
+{
+  "kind": "case",
+  "id": "case-sprite-background-melt",
+  "name": "Dungeon Sprite Background Melt",
+  "description": "Action-platformer knight sprite placed over a noisy stone dungeon tilemap of matching mid-dark value, causing >40% of the character perimeter to melt during movement and CVD viewing.",
+  "i18n": {
+    "en": {
+      "name": "Dungeon Sprite Background Melt",
+      "description": "Fix figure-ground readability where a hero sprite melts into a busy mid-dark tilemap."
+    },
+    "zh-CN": {
+      "name": "地牢精灵与背景融化",
+      "description": "修复2D游戏角色精灵与高噪点暗色地牢背景明度重叠导致的剪影融化与色盲可读性问题。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "game",
+  "difficulty": "beginner",
+  "stylePackId": "tactical-shooter-readability",
+  "proceduralCaseId": "proc-sprite-background-melt",
+  "intentionalFlaws": [
+    {
+      "id": "cloak-stone-silhouette-melt",
+      "pin": { "x": 0.50, "y": 0.52, "radius": 0.11, "label": "Sprite Outer Silhouette" },
+      "flawType": "silhouette-melt",
+      "title": "Sprite Perimeter Melting Into Background Tiles",
+      "rationale": "Inner silhouette ring and outer background ring differ by less than 0.07 in OKLab lightness, causing combat readability failure at speed.",
+      "targetSlider": "region.outfit-primary.lightnessOffset",
+      "targetPassScore": 86
+    },
+    {
+      "id": "deutan-armor-collision",
+      "pin": { "x": 0.54, "y": 0.44, "radius": 0.08, "label": "Red-Green Armor Trim" },
+      "flawType": "cvd-collision",
+      "title": "Deuteranopia Foreground/Background Collision",
+      "rationale": "Crimson trim over mossy dungeon brick collapses under deuteranopia (minCvdDeltaE < 0.08).",
+      "targetSlider": "region.accent.hueShiftDeg",
+      "targetPassScore": 84
+    }
+  ],
+  "passCriteria": {
+    "minOverallScore": 84,
+    "maxErrorCount": 0,
+    "requiredChecks": ["game-silhouette", "game-cvd"],
+    "targetMetrics": {
+      "silhouette.deltaLSilhouette": { "min": 0.22 },
+      "silhouette.meltPerimeterRatio": { "max": 0.08 },
+      "silhouette.minCvdDeltaE": { "min": 0.16 }
+    }
+  },
+  "tags": ["10s-triage", "game", "silhouette", "cvd", "figure-ground"]
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "faction",
+  "id": "faction-crimson-vs-cobalt",
+  "name": "Crimson Vanguard vs Cobalt Bastion",
+  "description": "Classic competitive red-vs-blue faction palette engineered with asymmetric lightness and amber/cyan secondary trims so teams remain unmistakably distinct across protanopia, deuteranopia, and low-end displays.",
+  "i18n": {
+    "en": {
+      "name": "Crimson Vanguard vs Cobalt Bastion",
+      "description": "High-readability warm-red vs cool-cobalt team swap palette with CVD-safe value asymmetry."
+    },
+    "zh-CN": {
+      "name": "绯红先锋 vs 钴蓝堡垒",
+      "description": "经过色觉障碍与明度不对称优化的经典红蓝竞技阵营换色包。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "biomeMood": {
+    "name": "Overcast Slate Arena",
+    "ambientHex": "#6B7480",
+    "ambientOklch": { "L": 0.56, "C": 0.02, "h": 252 },
+    "lightTemperatureK": 6200,
+    "contrastProfile": "high",
+    "description": "Neutral overcast steel-slate arena keeping environment chroma near zero so both factions pop."
+  },
+  "factions": [
+    {
+      "id": "crimson-vanguard",
+      "name": "Crimson Vanguard",
+      "role": "antagonist",
+      "baseColors": [
+        { "name": "Armor Crimson", "role": "primary", "hex": "#C8373B", "oklch": { "L": 0.54, "C": 0.18, "h": 24 } },
+        { "name": "Oxblood Plate", "role": "shadow", "hex": "#5E1A26", "oklch": { "L": 0.30, "C": 0.10, "h": 14 } },
+        { "name": "Ember Gold Trim", "role": "accent", "hex": "#F5B841", "oklch": { "L": 0.82, "C": 0.15, "h": 82 } },
+        { "name": "Warm Ash Cloth", "role": "neutral", "hex": "#D8CEC6", "oklch": { "L": 0.85, "C": 0.015, "h": 62 } }
+      ],
+      "swapPaletteRow": 0,
+      "cvdSafeNotes": "Pairs darker crimson armor with bright amber-gold trim (L 0.82) to prevent protanopia darkening ambiguity.",
+      "minCvdDeltaE": 0.19
+    },
+    {
+      "id": "cobalt-bastion",
+      "name": "Cobalt Bastion",
+      "role": "protagonist",
+      "baseColors": [
+        { "name": "Cobalt Steel", "role": "primary", "hex": "#2563C4", "oklch": { "L": 0.52, "C": 0.17, "h": 258 } },
+        { "name": "Abyss Navy", "role": "shadow", "hex": "#162A59", "oklch": { "L": 0.29, "C": 0.09, "h": 266 } },
+        { "name": "Ice Cyan Visor", "role": "accent", "hex": "#5AE0F2", "oklch": { "L": 0.85, "C": 0.12, "h": 204 } },
+        { "name": "Cool Titanium", "role": "neutral", "hex": "#CFD8E3", "oklch": { "L": 0.87, "C": 0.02, "h": 248 } }
+      ],
+      "swapPaletteRow": 1,
+      "cvdSafeNotes": "Blue-cyan primary/accent stays clearly separated from crimson-amber across all red-green CVD simulations.",
+      "minCvdDeltaE": 0.21
+    },
+    {
+      "id": "neutral-warden",
+      "name": "Neutral Objective",
+      "role": "neutral",
+      "baseColors": [
+        { "name": "Chalk Stone", "role": "primary", "hex": "#D9D6CE", "oklch": { "L": 0.87, "C": 0.01, "h": 92 } },
+        { "name": "Graphite Base", "role": "shadow", "hex": "#3C4047", "oklch": { "L": 0.37, "C": 0.012, "h": 255 } },
+        { "name": "Signal White", "role": "accent", "hex": "#FFFFFF", "oklch": { "L": 1.0, "C": 0.0, "h": 0 } }
+      ],
+      "swapPaletteRow": 2,
+      "cvdSafeNotes": "Achromatic luminance anchor never competes with red or blue team hue signals.",
+      "minCvdDeltaE": 0.24
+    }
+  ],
+  "shadowHueShiftCurve": [
+    { "L": 0.15, "hueShiftDeg": -26, "chromaScale": 0.85 },
+    { "L": 0.45, "hueShiftDeg": -12, "chromaScale": 0.95 },
+    { "L": 0.85, "hueShiftDeg": 10, "chromaScale": 1.05 }
+  ],
+  "gamutPolygon": [
+    { "a": -0.13, "b": -0.18 },
+    { "a": 0.02, "b": -0.20 },
+    { "a": 0.20, "b": 0.08 },
+    { "a": 0.12, "b": 0.17 },
+    { "a": -0.08, "b": 0.05 }
+  ],
+  "tags": ["pvp", "tactical", "swap-lut", "red-vs-blue", "cvd-safe"]
+}

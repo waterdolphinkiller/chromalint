@@ -1,0 +1,71 @@
+{
+  "kind": "style",
+  "id": "dark-fantasy-grim",
+  "name": "Dark Fantasy Grimdark",
+  "description": "Low-key moody medieval fantasy palette built on atmospheric slate-umber shadows, restrained desaturated midtones, and surgical ember or spectral accents.",
+  "i18n": {
+    "en": {
+      "name": "Dark Fantasy Grimdark",
+      "description": "Low-key atmospheric fantasy palette with disciplined low chroma, readable rim lighting, and ember/spectral focal accents."
+    },
+    "zh-CN": {
+      "name": "暗黑奇幻哥特",
+      "description": "低明度史诗暗黑风格：克制的低彩度石板与赭褐基调，通过轮廓光与余烬/幽灵点缀维持层次。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "both",
+  "tags": ["dark-fantasy", "grimdark", "low-key", "souls-like", "rpg"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.76,
+    "contourMergeMaxRatio": 0.05,
+    "highChromaRange": [0.01, 0.10],
+    "balance603010MaxDeviation": 0.16,
+    "shadowMinHueShiftDegPerL": 18,
+    "shadowMaxMuddinessRatio": 0.15,
+    "gamutAreaRange": [0.08, 0.26],
+    "preferredHarmony": "complementary",
+    "acceptedHarmonies": ["complementary", "monochromatic", "analogous"],
+    "gameSilhouetteMinDeltaL": 0.15,
+    "gameSilhouetteMaxMeltRatio": 0.14,
+    "gameCvdMinDeltaE": 0.10,
+    "gameLightingCoherenceMin": 0.76
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#1B222C",
+        "oklch": { "L": 0.25, "C": 0.02, "h": 252 },
+        "weight": 0.50
+      },
+      "midtone": {
+        "hex": "#5C5148",
+        "oklch": { "L": 0.44, "C": 0.025, "h": 62 },
+        "weight": 0.35
+      },
+      "highlight": {
+        "hex": "#D89A5B",
+        "oklch": { "L": 0.73, "C": 0.10, "h": 66 },
+        "weight": 0.15
+      },
+      "strength": 0.36
+    },
+    "gamutMask": {
+      "shape": "polygon",
+      "polygon": [
+        { "a": -0.06, "b": -0.07 },
+        { "a": 0.04, "b": -0.04 },
+        { "a": 0.12, "b": 0.09 },
+        { "a": 0.03, "b": 0.08 },
+        { "a": -0.07, "b": 0.01 }
+      ],
+      "description": "Narrow cold-slate to warm-ember atmospheric corridor preventing garish midtone saturation."
+    }
+  }
+}

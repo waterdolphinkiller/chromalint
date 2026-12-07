@@ -1,0 +1,74 @@
+{
+  "kind": "faction",
+  "id": "faction-forest-vs-void",
+  "name": "Verdant Sylvan vs Astral Void",
+  "description": "Fantasy RPG biome and faction swap pack contrasting sunlit moss/gold woodland defenders against high-contrast obsidian and ultraviolet void invaders.",
+  "i18n": {
+    "en": {
+      "name": "Verdant Sylvan vs Astral Void",
+      "description": "Woodland gold-green guardians contrasted against dark violet-magenta astral invaders."
+    },
+    "zh-CN": {
+      "name": "森灵翡翠 vs 虚空星界",
+      "description": "奇幻RPG阵营包：明亮苔绿琥珀森灵守护者对抗深黑紫罗兰星界虚空军团。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "biomeMood": {
+    "name": "Twilight Moss Glade",
+    "ambientHex": "#33443C",
+    "ambientOklch": { "L": 0.37, "C": 0.03, "h": 160 },
+    "lightTemperatureK": 4900,
+    "contrastProfile": "medium",
+    "description": "Muted forest canopy floor keeping background saturation low so verdant highlights and violet magic stay legible."
+  },
+  "factions": [
+    {
+      "id": "verdant-sylvan",
+      "name": "Verdant Sylvan",
+      "role": "ally",
+      "baseColors": [
+        { "name": "Canopy Emerald", "role": "primary", "hex": "#4E9A5A", "oklch": { "L": 0.63, "C": 0.12, "h": 146 } },
+        { "name": "Bark Umber", "role": "secondary", "hex": "#5E4735", "oklch": { "L": 0.42, "C": 0.045, "h": 58 } },
+        { "name": "Sunlit Pollen", "role": "accent", "hex": "#F4DC74", "oklch": { "L": 0.89, "C": 0.13, "h": 95 } },
+        { "name": "Pine Shadow", "role": "shadow", "hex": "#1F3B36", "oklch": { "L": 0.33, "C": 0.04, "h": 176 } }
+      ],
+      "swapPaletteRow": 0,
+      "cvdSafeNotes": "High-value warm pollen yellow accent (L 0.89) separates clearly from dark void purple even under full deuteranopia.",
+      "minCvdDeltaE": 0.22
+    },
+    {
+      "id": "astral-void",
+      "name": "Astral Void",
+      "role": "enemy",
+      "baseColors": [
+        { "name": "Void Indigo", "role": "primary", "hex": "#4A2E7A", "oklch": { "L": 0.37, "C": 0.13, "h": 295 } },
+        { "name": "Obsidian Carapace", "role": "shadow", "hex": "#1A1428", "oklch": { "L": 0.20, "C": 0.04, "h": 292 } },
+        { "name": "Rift Magenta", "role": "accent", "hex": "#EC58B8", "oklch": { "L": 0.69, "C": 0.20, "h": 342 } },
+        { "name": "Starlight Lavender", "role": "highlight", "hex": "#D5C6F5", "oklch": { "L": 0.85, "C": 0.07, "h": 296 } }
+      ],
+      "swapPaletteRow": 1,
+      "cvdSafeNotes": "Dark silhouette body + cool indigo-blue channel retains strong value and blue-axis contrast against warm sylvan greens.",
+      "minCvdDeltaE": 0.20
+    }
+  ],
+  "shadowHueShiftCurve": [
+    { "L": 0.18, "hueShiftDeg": 24, "chromaScale": 0.90 },
+    { "L": 0.50, "hueShiftDeg": 10, "chromaScale": 1.0 },
+    { "L": 0.88, "hueShiftDeg": -14, "chromaScale": 1.05 }
+  ],
+  "gamutPolygon": [
+    { "a": -0.14, "b": 0.12 },
+    { "a": 0.04, "b": 0.17 },
+    { "a": 0.20, "b": -0.09 },
+    { "a": 0.06, "b": -0.16 },
+    { "a": -0.09, "b": -0.06 }
+  ],
+  "tags": ["fantasy", "rpg", "biome", "swap-lut", "woodland-void"]
+}

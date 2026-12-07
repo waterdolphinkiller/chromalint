@@ -1,0 +1,39 @@
+{
+  "name": "@chromalint/cli",
+  "version": "0.1.0",
+  "description": "Headless local CLI for ChromaLint color triage, pack validation, and 3D LUT export",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "chromalint": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "cli": "node ./dist/bin.js"
+  },
+  "dependencies": {
+    "@chromalint/color-core": "workspace:*",
+    "@chromalint/pack-schema": "workspace:*",
+    "@chromalint/palette-io": "workspace:*",
+    "@chromalint/rule-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

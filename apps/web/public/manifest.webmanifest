@@ -1,0 +1,19 @@
+{
+  "name": "ChromaLint Studio",
+  "short_name": "ChromaLint",
+  "description": "Local-first 2D character and game art color triage and production workbench.",
+  "start_url": "./studio.html",
+  "display": "standalone",
+  "background_color": "#2B2B2B",
+  "theme_color": "#2B2B2B",
+  "orientation": "landscape",
+  "categories": ["graphics", "design", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

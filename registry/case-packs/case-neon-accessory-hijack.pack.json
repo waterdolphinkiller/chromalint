@@ -1,0 +1,57 @@
+{
+  "kind": "case",
+  "id": "case-neon-accessory-hijack",
+  "name": "Neon Accessory Focus Hijack",
+  "description": "Character sheet where an oversaturated neon-lime belt pouch and boot buckle hijack chroma saliency away from the character's face and eyes.",
+  "i18n": {
+    "en": {
+      "name": "Neon Accessory Focus Hijack",
+      "description": "Reclaim facial focal hierarchy by taming oversaturated lower-body accessories."
+    },
+    "zh-CN": {
+      "name": "荧光配饰抢夺视觉中心",
+      "description": "压低腰包与靴扣的过度高彩度，将视觉焦点重新收敛至人物面部与眼神。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "character",
+  "difficulty": "beginner",
+  "stylePackId": "ghibli-daylight",
+  "proceduralCaseId": "proc-neon-accessory-hijack",
+  "intentionalFlaws": [
+    {
+      "id": "belt-pouch-chroma-spike",
+      "pin": { "x": 0.62, "y": 0.68, "radius": 0.07, "label": "Neon Belt Pouch" },
+      "flawType": "chroma-hijack",
+      "title": "Oversaturated Belt Pouch Stealing Focus",
+      "rationale": "Relative chroma C_rel > 0.90 on a secondary hip accessory creates a higher saliency peak than the face, fragmenting visual reading order.",
+      "targetSlider": "region.accessory.chromaScale",
+      "targetPassScore": 84
+    },
+    {
+      "id": "competing-hotspots-fci",
+      "pin": { "x": 0.38, "y": 0.84, "radius": 0.06, "label": "Boot Buckle" },
+      "flawType": "focus-competition",
+      "title": "Competing Secondary Saliency Hotspots",
+      "rationale": "Multiple peripheral high-chroma accents push the Focus Competition Index above target and break the 60-30-10 accent budget.",
+      "targetSlider": "region.accent.chromaScale",
+      "targetPassScore": 80
+    }
+  ],
+  "passCriteria": {
+    "minOverallScore": 82,
+    "maxErrorCount": 0,
+    "requiredChecks": ["chroma-saliency", "balance-603010"],
+    "targetMetrics": {
+      "saliency.highChromaRatio": { "min": 0.04, "max": 0.18 },
+      "balance.deviation603010": { "max": 0.15 }
+    }
+  },
+  "tags": ["10s-triage", "character", "saliency", "60-30-10"]
+}

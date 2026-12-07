@@ -1,0 +1,29 @@
+{
+  "name": "@chromalint/palette-io",
+  "version": "0.1.0",
+  "description": "Zero-DOM pure TypeScript lossless PNG, palette swatch (.ase/.aco/.gpl/.tres/CSS/Design Tokens), 1D swap LUT, and 3D atmospheric LUT codecs for ChromaLint.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

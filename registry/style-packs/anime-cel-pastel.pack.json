@@ -1,0 +1,66 @@
+{
+  "kind": "style",
+  "id": "anime-cel-pastel",
+  "name": "Anime Cel Pastel Character",
+  "description": "Clean high-key Japanese cel-shaded character design prioritizing facial focal hierarchy, skin-safe pastel midtones, and crisp collar/hair contour contrast.",
+  "i18n": {
+    "en": {
+      "name": "Anime Cel Pastel Character",
+      "description": "High-key cel-shaded character sheet ruleset focused on face/hair readability, pastel balance, and clean lavender-rose shadows."
+    },
+    "zh-CN": {
+      "name": "日系赛璐璐粉彩角色",
+      "description": "高明度赛璐璐角色立绘规范：保护面部视觉中心、柔和粉彩比例与清爽蓝紫/玫红暗部。"
+    }
+  },
+  "author": {
+    "name": "ChromaLint Curators",
+    "handle": "@chromalint",
+    "url": "https://github.com/chromalint/chromalint"
+  },
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "mode": "character",
+  "tags": ["anime", "cel-shading", "pastel", "character-sheet", "vtuber"],
+  "thresholds": {
+    "valueGroupingMinEta": 0.74,
+    "contourMergeMaxRatio": 0.045,
+    "highChromaRange": [0.03, 0.16],
+    "balance603010MaxDeviation": 0.14,
+    "shadowMinHueShiftDegPerL": 26,
+    "shadowMaxMuddinessRatio": 0.09,
+    "gamutAreaRange": [0.12, 0.36],
+    "preferredHarmony": "split-complementary",
+    "acceptedHarmonies": ["split-complementary", "analogous", "triadic"],
+    "gameSilhouetteMinDeltaL": 0.14,
+    "gameSilhouetteMaxMeltRatio": 0.15,
+    "gameCvdMinDeltaE": 0.10,
+    "gameLightingCoherenceMin": 0.70
+  },
+  "presets": {
+    "threeWayTint": {
+      "shadow": {
+        "hex": "#6E5D8E",
+        "oklch": { "L": 0.52, "C": 0.08, "h": 300 },
+        "weight": 0.25
+      },
+      "midtone": {
+        "hex": "#F2C6CF",
+        "oklch": { "L": 0.85, "C": 0.06, "h": 6 },
+        "weight": 0.50
+      },
+      "highlight": {
+        "hex": "#FFF9F2",
+        "oklch": { "L": 0.98, "C": 0.01, "h": 72 },
+        "weight": 0.25
+      },
+      "strength": 0.28
+    },
+    "gamutMask": {
+      "shape": "ellipse",
+      "centerHueDeg": 345,
+      "radius": 0.14,
+      "description": "Soft pastel gamut keeping skin and fabric airy while reserving chroma for eyes and small accents."
+    }
+  }
+}
