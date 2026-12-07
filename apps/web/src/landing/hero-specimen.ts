@@ -17,7 +17,7 @@ import {
   sampleDualLayerOklabCloud,
   sampleOklabCloudFromImageData,
   type OklabCloudSample,
-} from './oklab-solid-3d';
+} from '../lib/oklab-solid-3d';
 
 export type SpecimenLens = 'character' | 'game' | 'lut';
 

@@ -137,6 +137,16 @@ export interface StudioTranslations {
     gamutPresetTriad: string;
     gamutPresetSplit: string;
     gamutPresetAtmos: string;
+    solid3dTitle: string;
+    solid3dMode2d: string;
+    solid3dMode3d: string;
+    solid3dOrbitPause: string;
+    solid3dOrbitPlay: string;
+    solid3dResetCamera: string;
+    solid3dDragHint: string;
+    solid3dReadoutHull: string;
+    solid3dReadoutCloud: string;
+    solid3dReadoutGamut: string;
     l3LightingSection: string;
     threeWayStrength: string;
     shadowTint: string;
@@ -421,6 +431,16 @@ export const TRANSLATIONS: Record<StudioLocale, StudioTranslations> = {
       gamutPresetTriad: 'Triad',
       gamutPresetSplit: 'Split',
       gamutPresetAtmos: 'Atmos',
+      solid3dTitle: '3D OKLab Gamut Solid',
+      solid3dMode2d: '2D Gamut Mask',
+      solid3dMode3d: '3D OKLab Solid',
+      solid3dOrbitPause: 'Pause auto-orbit',
+      solid3dOrbitPlay: 'Resume auto-orbit',
+      solid3dResetCamera: 'Reset camera angle',
+      solid3dDragHint: 'Drag to orbit 3D',
+      solid3dReadoutHull: 'sRGB Hull',
+      solid3dReadoutCloud: 'px cloud',
+      solid3dReadoutGamut: 'Gamut',
       l3LightingSection: 'L3 3-Way Environmental Lighting',
       threeWayStrength: 'Lighting Blend',
       shadowTint: 'Shadow Tint (a / b)',
@@ -705,6 +725,16 @@ export const TRANSLATIONS: Record<StudioLocale, StudioTranslations> = {
       gamutPresetTriad: '三角',
       gamutPresetSplit: '分裂补色',
       gamutPresetAtmos: '氛围',
+      solid3dTitle: '3D OKLab 色域实体',
+      solid3dMode2d: '2D 色域遮罩',
+      solid3dMode3d: '3D OKLab 实体',
+      solid3dOrbitPause: '暂停自动旋转',
+      solid3dOrbitPlay: '恢复自动旋转',
+      solid3dResetCamera: '重置相机视角',
+      solid3dDragHint: '拖拽 3D 旋转',
+      solid3dReadoutHull: 'sRGB 包络',
+      solid3dReadoutCloud: '像素点云',
+      solid3dReadoutGamut: '色域',
       l3LightingSection: 'L3 三路环境光照',
       threeWayStrength: '环境光混合强度',
       shadowTint: '暗部倾向 (a / b)',
@@ -989,6 +1019,16 @@ export const TRANSLATIONS: Record<StudioLocale, StudioTranslations> = {
       gamutPresetTriad: 'トライアド',
       gamutPresetSplit: '分裂補色',
       gamutPresetAtmos: '大気',
+      solid3dTitle: '3D OKLab 色域ソリッド',
+      solid3dMode2d: '2D ガマットマスク',
+      solid3dMode3d: '3D OKLab ソリッド',
+      solid3dOrbitPause: '自動回転を一時停止',
+      solid3dOrbitPlay: '自動回転を再開',
+      solid3dResetCamera: 'カメラ視点をリセット',
+      solid3dDragHint: 'ドラッグで 3D 回転',
+      solid3dReadoutHull: 'sRGB 外殻',
+      solid3dReadoutCloud: 'px 点群',
+      solid3dReadoutGamut: '色域',
       l3LightingSection: 'L3 3ウェイ環境ライティング',
       threeWayStrength: 'ライティング強度',
       shadowTint: 'シャドウ色味 (a / b)',

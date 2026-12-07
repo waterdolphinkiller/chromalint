@@ -27,6 +27,7 @@ import { decodeUploadFile, formatNonSrgbWarning } from '@/labs/imageLoader';
 import { useI18n } from '@/i18n';
 import { useStudioStore, type MaskTool } from '@/store/studioStore';
 import { GamutMaskWheel } from './GamutMaskWheel';
+import { OklabSolid3DPanel } from './OklabSolid3DPanel';
 import { ScrubSlider } from './ScrubSlider';
 
 export interface RightInspectorProps {
@@ -49,6 +50,7 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
   const subViewInputRef = useRef<HTMLInputElement | null>(null);
 
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [gamutViewMode, setGamutViewMode] = useState<'2d' | '3d'>('2d');
 
   const disclosureTier = useStudioStore((s) => s.disclosureTier);
   const activeStylePackId = useStudioStore((s) => s.activeStylePackId);
@@ -516,6 +518,9 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
               </div>
             )}
 
+            {/* Live Interactive 3D OKLab Gamut Solid (expanded by default) */}
+            <OklabSolid3DPanel collapsible defaultExpanded />
+
             {/* Optical Deviation Cards with Embedded Direct L1 Fix Sliders */}
             <div className="space-y-2">
               {report && report.issues.length === 0 && (
@@ -943,8 +948,40 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                   </div>
                 </section>
 
-                {/* Interactive Gamut Mask Wheel Lens */}
-                <GamutMaskWheel />
+                {/* Interactive Gamut Section: 2D Gamut Mask | 3D OKLab Solid Switcher */}
+                <section className="space-y-1.5 border-t border-[#444444] pt-2.5">
+                  <div className="grid grid-cols-2 gap-1 rounded border border-[#444444] bg-[#2B2B2B] p-0.5">
+                    <button
+                      type="button"
+                      className={`rounded px-2 py-1 text-[10px] font-medium transition-colors ${
+                        gamutViewMode === '2d'
+                          ? 'bg-[#3D3D3D] text-[#D8D8D8]'
+                          : 'text-[#9A9A9A] hover:text-[#D8D8D8]'
+                      }`}
+                      onClick={() => setGamutViewMode('2d')}
+                      aria-pressed={gamutViewMode === '2d'}
+                    >
+                      {t.inspector.solid3dMode2d}
+                    </button>
+                    <button
+                      type="button"
+                      className={`rounded px-2 py-1 text-[10px] font-medium transition-colors ${
+                        gamutViewMode === '3d'
+                          ? 'bg-[#3D3D3D] text-[#D8D8D8]'
+                          : 'text-[#9A9A9A] hover:text-[#D8D8D8]'
+                      }`}
+                      onClick={() => setGamutViewMode('3d')}
+                      aria-pressed={gamutViewMode === '3d'}
+                    >
+                      {t.inspector.solid3dMode3d}
+                    </button>
+                  </div>
+                  {gamutViewMode === '2d' ? (
+                    <GamutMaskWheel />
+                  ) : (
+                    <OklabSolid3DPanel collapsible={false} />
+                  )}
+                </section>
               </>
             )}
 

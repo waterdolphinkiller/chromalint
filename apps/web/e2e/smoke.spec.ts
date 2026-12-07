@@ -97,6 +97,28 @@ test.describe('ChromaLint Studio E2E Smoke Suite', () => {
     // Verify 60-30-10 proportional balance bar renders
     await expect(page.getByText('60-30-10 Balance')).toBeVisible();
 
+    // Verify interactive 3D OKLab Gamut Solid renders non-blank in Studio Checkup tab
+    const studioSolidCanvas = page.locator('[data-testid="studio-oklab-solid-canvas"]');
+    await expect(studioSolidCanvas).toBeVisible();
+    await expect
+      .poll(() =>
+        studioSolidCanvas.evaluate((el: HTMLCanvasElement) => {
+          if (el.width <= 100 || el.height <= 100) return { ok: false, unique: 0 };
+          const ctx = el.getContext('2d');
+          if (!ctx) return { ok: false, unique: 0 };
+          const data = ctx.getImageData(0, 0, el.width, el.height).data;
+          const seen = new Set<number>();
+          for (let i = 0; i < data.length; i += 64) {
+            const key =
+              ((data[i]! >> 3) << 10) | ((data[i + 1]! >> 3) << 5) | (data[i + 2]! >> 3);
+            seen.add(key);
+            if (seen.size >= 12) break;
+          }
+          return { ok: seen.size >= 12, unique: seen.size };
+        }),
+      )
+      .toEqual(expect.objectContaining({ ok: true }));
+
     // Verify pulsing diagnostic pins render directly over artwork
     const pins = page.locator('.diagnostic-pin-pulse');
     await expect(pins.first()).toBeVisible();
